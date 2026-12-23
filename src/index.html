@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMA-PDF</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="menubar">
+  <nav class="menu" data-menu="file">
+    <button class="menu-btn" data-i18n="menuFile">File</button>
+    <div class="menu-pop">
+      <button data-act="add" data-i18n="addPdfs">Add PDF files…</button>
+      <button data-act="clear" data-i18n="clearList">Clear list</button>
+      <hr>
+      <button data-act="quit" data-i18n="quit">Quit</button>
+    </div>
+  </nav>
+  <nav class="menu" data-menu="tools">
+    <button class="menu-btn" data-i18n="menuTools">Tools</button>
+    <div class="menu-pop">
+      <button data-act="checkTools" data-i18n="checkTools">Check PDF tools…</button>
+    </div>
+  </nav>
+  <nav class="menu" data-menu="help">
+    <button class="menu-btn" data-i18n="menuHelp">Help</button>
+    <div class="menu-pop">
+      <button data-act="about" data-i18n="about">About OMA-PDF</button>
+    </div>
+  </nav>
+  <span class="spacer"></span>
+  <label class="head-label"><span data-i18n="theme">Theme</span>
+    <select id="themeSel"></select>
+  </label>
+  <label class="head-label"><span data-i18n="language">Language</span>
+    <select id="langSel">
+      <option value="en">English</option>
+      <option value="ko">한국어</option>
+    </select>
+  </label>
+</header>
+
+<div id="toolBanner" class="banner hidden"></div>
+
+<main>
+  <section id="left">
+    <div class="panel-head">
+      <strong data-i18n="pdfFiles">PDF files</strong>
+      <span class="spacer"></span>
+      <button id="addBtn" class="primary" data-i18n="add">＋ Add</button>
+      <button id="clearBtn" data-i18n="clear">Clear</button>
+    </div>
+    <div id="dropHint" data-i18n="dropHint">Drop PDF files here, or press Add. Nothing runs until you press Run.</div>
+    <ol id="fileList"></ol>
+    <div id="listFoot"></div>
+  </section>
+
+  <section id="right">
+    <div id="tabs" role="tablist">
+      <button data-tab="merge" class="tab active" data-i18n="tabMerge">Merge</button>
+      <button data-tab="split" class="tab" data-i18n="tabSplit">Split</button>
+      <button data-tab="extract" class="tab" data-i18n="tabExtract">Extract pages</button>
+      <button data-tab="rotate" class="tab" data-i18n="tabRotate">Rotate</button>
+      <button data-tab="info" class="tab" data-i18n="tabInfo">Info</button>
+      <button data-tab="text" class="tab" data-i18n="tabText">Text</button>
+    </div>
+
+    <div class="tabpage" data-page="merge">
+      <p class="desc" data-i18n="mergeDesc">Combine the files on the left, top to bottom, into one PDF. Use ↑ ↓ to change the order.</p>
+      <label class="field"><span data-i18n="outputFile">Output file</span>
+        <span class="row"><input id="mergeOut" type="text" placeholder="/home/you/merged.pdf">
+        <button data-browse="mergeOut" data-name="merged.pdf" data-i18n="browse">Browse…</button></span>
+      </label>
+    </div>
+
+    <div class="tabpage hidden" data-page="split">
+      <p class="desc" data-i18n="splitDesc">Split the selected file (first checked / clicked on the left) into several PDFs.</p>
+      <div class="field"><span data-i18n="splitMode">Split mode</span>
+        <label class="radio"><input type="radio" name="splitMode" value="each" checked> <span data-i18n="splitEach">One file per page</span></label>
+        <label class="radio"><input type="radio" name="splitMode" value="every"> <span data-i18n="splitEvery">Every</span>
+          <input id="splitEvery" type="number" min="1" value="2" class="num"> <span data-i18n="pagesUnit">pages</span></label>
+        <label class="radio"><input type="radio" name="splitMode" value="ranges"> <span data-i18n="splitRanges">Ranges</span>
+          <input id="splitRanges" type="text" placeholder="1-3,4-6,7-" class="grow"></label>
+      </div>
+      <label class="field"><span data-i18n="outputFolder">Output folder</span>
+        <span class="row"><input id="splitDir" type="text" placeholder="/home/you">
+        <button id="splitDirBtn" data-i18n="browse">Browse…</button></span>
+      </label>
+    </div>
+
+    <div class="tabpage hidden" data-page="extract">
+      <p class="desc" data-i18n="extractDesc">Save only the chosen pages of the selected file as a new PDF.</p>
+      <label class="field"><span data-i18n="pages">Pages</span>
+        <input id="extractPages" type="text" placeholder="1-3,5,8-">
+        <small data-i18n="pagesHint">Examples: 1-3,5,8-  ·  empty = all pages</small>
+      </label>
+      <label class="field"><span data-i18n="outputFile">Output file</span>
+        <span class="row"><input id="extractOut" type="text" placeholder="/home/you/extracted.pdf">
+        <button data-browse="extractOut" data-name="extracted.pdf" data-i18n="browse">Browse…</button></span>
+      </label>
+    </div>
+
+    <div class="tabpage hidden" data-page="rotate">
+      <p class="desc" data-i18n="rotateDesc">Rotate pages of the selected file and save as a new PDF (original stays untouched). Needs qpdf.</p>
+      <label class="field"><span data-i18n="pages">Pages</span>
+        <input id="rotatePages" type="text" placeholder="">
+        <small data-i18n="pagesHint">Examples: 1-3,5,8-  ·  empty = all pages</small>
+      </label>
+      <div class="field"><span data-i18n="angle">Angle</span>
+        <label class="radio"><input type="radio" name="angle" value="90" checked> 90°</label>
+        <label class="radio"><input type="radio" name="angle" value="180"> 180°</label>
+        <label class="radio"><input type="radio" name="angle" value="270"> 270°</label>
+      </div>
+      <label class="field"><span data-i18n="outputFile">Output file</span>
+        <span class="row"><input id="rotateOut" type="text" placeholder="/home/you/rotated.pdf">
+        <button data-browse="rotateOut" data-name="rotated.pdf" data-i18n="browse">Browse…</button></span>
+      </label>
+    </div>
+
+    <div class="tabpage hidden" data-page="info">
+      <p class="desc" data-i18n="infoDesc">Page count and document information of the selected file.</p>
+      <button id="infoBtn" class="primary" data-i18n="showInfo">Show info</button>
+      <div id="infoBox"></div>
+    </div>
+
+    <div class="tabpage hidden" data-page="text">
+      <p class="desc" data-i18n="textDesc">Extract the text layer of the selected file into a .txt file. Scanned PDFs have no text layer (no OCR in v1).</p>
+      <label class="field"><span data-i18n="pages">Pages</span>
+        <input id="textPages" type="text" placeholder="">
+        <small data-i18n="pagesHint">Examples: 1-3,5,8-  ·  empty = all pages</small>
+      </label>
+      <label class="field"><span data-i18n="outputFile">Output file</span>
+        <span class="row"><input id="textOut" type="text" placeholder="/home/you/text.txt">
+        <button data-browse="textOut" data-name="text.txt" data-i18n="browse">Browse…</button></span>
+      </label>
+    </div>
+
+    <div id="previewBox" class="hidden"></div>
+
+    <div id="actionBar">
+      <button id="previewBtn" data-i18n="preview">Preview</button>
+      <label id="overwriteWrap" class="hidden"><input type="checkbox" id="overwriteChk">
+        <span data-i18n="overwriteOk">Overwrite existing output (confirmed in preview)</span></label>
+      <span class="spacer"></span>
+      <button id="runBtn" class="primary big" disabled data-i18n="run">Run</button>
+    </div>
+
+    <div id="progressBox" class="hidden">
+      <div class="row"><strong id="progressTitle"></strong><span class="spacer"></span><span id="progressPct"></span></div>
+      <div class="bar"><div id="progressFill"></div></div>
+      <div id="progressLabel"></div>
+    </div>
+    <div id="resultBox" class="hidden"></div>
+  </section>
+</main>
+
+<footer><span id="statusLine"></span><span class="spacer"></span><span>omapdf-v2 · v0.2.0</span></footer>
+
+<div id="modal" class="hidden"><div id="modalCard">
+  <h3 id="modalTitle"></h3><div id="modalBody"></div>
+  <div class="row end"><button id="modalClose" class="primary">OK</button></div>
+</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>

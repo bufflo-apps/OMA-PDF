@@ -1,0 +1,44 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "PDF toolbox (PDF24-style core only): left PDF list (add by picker/drag-drop/Open-With argv, page count + size shown, up/down reorder, click to select), right tabs Merge/Split/Extract pages/Rotate/Info/Text. Nothing runs automatically: Preview shows inputs, planned outputs, existing-output and original-overwrite warnings, then Run; overwrite only after preview + tick; originals never overwritten; temp-file-then-rename so failures leave no half file. Progress bar with % and done/failed message with reason + open-output-folder button. Pastel caramel PDF document icon (no face-like elements), Cafe Caramel default + 10 themes, English default / Korean saved, program name in title bar only, File/Tools/Help menu, version in footer.",
+      "features": [
+        "Merge several PDFs in list order (up/down reorder)",
+        "Split: one file per page / every N pages / ranges like 1-3,4-6,7-",
+        "Extract pages by range (1-3,5,8-; empty = all)",
+        "Rotate 90/180/270 degrees, all pages or a range (qpdf)",
+        "Info: page count, size, title/author/creator/producer, page size, PDF version, encrypted",
+        "Text extraction to .txt with layout (poppler pdftotext; no OCR in v1)",
+        "Preview before Run, overwrite only after preview + confirmation, originals never overwritten",
+        "Progress % + done/failed reason, missing-tool banner with install command",
+        "Pastel caramel icon/theme, 10 themes, English default / Korean saved, version in footer"
+      ],
+      "github": "",
+      "id": "omapdf",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v2",
+      "links": [],
+      "memo": "OneMoreApp public name OMA-PDF. 2nd priority (2026-12-23), Xubuntu 24.04 KDE X11 first, Arch KVM next. Uses system tools: poppler (pdfunite/pdfseparate/pdfinfo/pdftotext) + qpdf (rotate); --install-deps installs qpdf+poppler-utils (Arch: qpdf+poppler). OCR/compress/protect/sign/edit excluded in v1. Install registers PDF Open-With only, default viewer unchanged. Verified in build env: node --check, JSON parse, bash -n, real merge/split/extract/text/info on sample PDFs with poppler; rotate NOT verified there (no qpdf), Tauri full build not possible there (no cargo/gdk-3.0), PC build/run not yet confirmed.",
+      "name": "OMA-PDF",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: merge with reorder, split (per page / every N / ranges), page extraction, rotate (qpdf), info, text extraction; preview+confirm before overwrite, originals never overwritten, progress % and done/failed reasons, missing-tool guidance, pastel caramel icon, 10 themes, EN/KO.",
+          "status": "최신",
+          "version": "v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-PDF (OMA- distribution naming). No functional change."
+        }
+      ],
+      "zip_prefix": "omapdf"
+    }
+  ]
+}

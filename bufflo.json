@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v2",
  "display_version": "0.2.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "PDF toolbox (PDF24-style core only): left PDF list (add by picker/drag-drop/Open-With argv, page count + size shown, up/down reorder, click to select), right tabs Merge/Split/Extract pages/Rotate/Info/Text. Nothing runs automatically: Preview shows inputs, planned outputs, existing-output and original-overwrite warnings, then Run; overwrite only after preview + tick; originals never overwritten; temp-file-then-rename so failures leave no half file. Progress bar with % and done/failed message with reason + open-output-folder button. Pastel caramel PDF document icon (no face-like elements), Cafe Caramel default + 10 themes, English default / Korean saved, program name in title bar only, File/Tools/Help menu, version in footer.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-PDF",
